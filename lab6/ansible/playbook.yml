@@ -1,0 +1,10 @@
+---
+- name: My Flask App
+  hosts: web
+  become: true
+  vars:
+    app_src: "/tmp/app/app"
+  roles:
+    - common
+    - app
+    - nginx
