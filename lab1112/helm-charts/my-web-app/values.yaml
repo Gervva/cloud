@@ -1,0 +1,34 @@
+replicaCount: 2
+
+image:
+  tag: latest
+
+frontend:
+  replicaCount: 3
+  image:
+    repository: nginx
+  service:
+    port: 80
+
+backend:
+  image:
+    repository: digitalocean/flask-helloworld
+  service:
+    port: 5000
+  livenessProbe:
+    httpGet:
+      path: /
+      port: 5000
+    initialDelaySeconds: 10
+    periodSeconds: 10
+  readinessProbe:
+    httpGet:
+      path: /
+      port: 5000
+    initialDelaySeconds: 5
+    periodSeconds: 5
+
+ingress:
+  enabled: true
+  host: ""
+  className: nginx
