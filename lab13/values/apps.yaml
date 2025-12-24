@@ -1,0 +1,6 @@
+spec:
+  source:
+    repoURL: https://vdgerman.gitlab.yandexcloud.net/yc-cources/infra.git
+    targetRevision: HEAD
+  destination:
+    server: https://kubernetes.default.svc
